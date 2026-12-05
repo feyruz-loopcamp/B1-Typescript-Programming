@@ -27,7 +27,7 @@ export class Employee {
     }
 
     // Instance methods
-    introduce (): void  {
+    public introduce (): void  {
         console.log(`I am ${this.employeeName}`);
     }
 
@@ -49,11 +49,15 @@ export class Employee {
     }
 }
 
-
+/*
 console.log(Employee.company)
 // Cretaed two objects 
 const employee1 = new Employee("James Bond", 201); 
 const employee2 = new Employee("Micky Mouse", 202); 
+
+//employee1.department; 
+//employee1.salary; 
+//employee1.calculateBonus();
 
 console.log(employee1.employeeName);
 console.log(employee1.employeeId);
@@ -68,3 +72,4 @@ console.log(employee2.employeeName);
 console.log(employee2.employeeId);
 employee2.introduce(); 
 console.log(employee2.getEmployeeId() );
+*/
