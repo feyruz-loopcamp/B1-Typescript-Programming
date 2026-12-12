@@ -1,4 +1,4 @@
-abstract class Shape {
+export abstract class Shape {
 
     // there is a default contructor if no Explicit contructor defined 
     //constructor () {
@@ -10,15 +10,18 @@ abstract class Shape {
     // Abstraction: focuses on WHAT not HOW  
     // WHAT is method name and return 
     // HOW is the method body - and may change the implementation from different child classes 
-    public abstract calculatePerimeter (): number;
+    public abstract calculatePerimeter (item: number): void;
 
     public abstract calculateArea (): number;
 
+    public reach (): void {
+        console.log("From Parent...");
+    } 
 
 }
 
 // Interface is another way of ABSTRACtiON
-interface Volume {
+export interface Volume {
     calculateVolume(): number; 
 }
 
@@ -26,7 +29,7 @@ interface Feeling {
     
 }
 
-class Rectangular extends Shape {
+export class Rectangular extends Shape {
     public width!: number; 
     public length!: number;
 
@@ -45,7 +48,7 @@ class Rectangular extends Shape {
     }
 }
 
-class Circle extends Shape {
+export class Circle extends Shape {
     public radius !: number; 
 
     constructor (radius:number){
@@ -61,9 +64,12 @@ class Circle extends Shape {
         return Math.pow(this.radius, 2) * Math.PI;
     }
 
+    public reach (): void {
+        console.log("From Child...");
+    } 
 }
 
-class Square extends Shape{
+export class Square extends Shape{
     public side!: number;
 
     constructor(side: number) {
@@ -80,7 +86,7 @@ class Square extends Shape{
     }
 }
 
-class Cube extends Shape implements Volume {
+export class Cube extends Shape implements Volume {
     public side!: number;
 
     constructor(side: number) {
@@ -101,7 +107,7 @@ class Cube extends Shape implements Volume {
     }
 }
 
-class Cylinder extends Shape implements Volume, Feeling {
+export class Cylinder extends Shape implements Volume, Feeling {
     public radius!: number;
     public height!: number;
 
